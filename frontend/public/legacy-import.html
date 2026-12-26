@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legacy Lead Entry | LeadDesk</title>
+  <link rel="stylesheet" href="/legacy.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="legacy-shell">
+    <a href="/" class="back-link">← Back to React dashboard</a>
+    <section class="legacy-card">
+      <p class="tag">LEGACY INTEGRATION DEMO</p>
+      <h1>Quick lead entry</h1>
+      <p class="description">This simple page uses jQuery AJAX to communicate with the same Node.js API as the React dashboard.</p>
+      <form id="legacy-form">
+        <label>Name<input name="name" required maxlength="80" placeholder="Customer name" /></label>
+        <label>Email<input name="email" type="email" required placeholder="customer@example.com" /></label>
+        <label>Phone<input name="phone" required placeholder="9876543210" /></label>
+        <label>Company<input name="company" required placeholder="Company" /></label>
+        <div class="split">
+          <label>Source<select name="source"><option>Website</option><option>Referral</option><option>Social Media</option><option>Advertisement</option><option>Other</option></select></label>
+          <label>Status<select name="status"><option>New</option><option>Contacted</option><option>Qualified</option><option>Converted</option></select></label>
+        </div>
+        <button type="submit">Save with jQuery AJAX</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section class="legacy-card records-card">
+      <div class="records-heading"><h2>Recently added leads</h2><button id="refresh" class="secondary">Refresh</button></div>
+      <ul id="lead-list"><li>Loading…</li></ul>
+    </section>
+  </main>
+  <script>
+    // This page is intentionally separate from React. jQuery owns only this page's DOM.
+    const API_BASE = 'http://localhost:5000';
+
+    function loadLeads() {
+      $.ajax({ url: `${API_BASE}/api/leads`, method: 'GET', dataType: 'json' })
+        .done(function (response) {
+          const $list = $('#lead-list').empty();
+          if (!response.data.length) {
+            $list.append($('<li>').text('No leads yet.'));
+            return;
+          }
+          response.data.slice(0, 8).forEach(function (lead) {
+            const $item = $('<li>');
+            $('<strong>').text(lead.name).appendTo($item);
+            $('<span>').text(`${lead.company} · ${lead.status}`).appendTo($item);
+            $list.append($item);
+          });
+        })
+        .fail(function () {
+          $('#lead-list').empty().append($('<li>').text('Could not connect. Start the backend on port 5000.'));
+        });
+    }
+
+    $('#legacy-form').on('submit', function (event) {
+      event.preventDefault();
+      const lead = Object.fromEntries(new FormData(this).entries());
+      $('#message').removeClass('success error').text('Saving…');
+      $.ajax({
+        url: `${API_BASE}/api/leads`,
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(lead)
+      })
+      .done(() => {
+        $('#message').addClass('success').text('Lead saved successfully.');
+        $('#legacy-form')[0].reset();
+        loadLeads();
+      })
+      .fail((xhr) => {
+        const message = xhr.responseJSON?.message || 'Unable to save the lead.';
+        $('#message').addClass('error').text(message);
+      });
+    });
+
+    $('#refresh').on('click', loadLeads);
+    $(loadLeads);
+  </script>
+</body>
+</html>
