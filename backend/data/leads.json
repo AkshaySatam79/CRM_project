@@ -1,22 +1,12 @@
 [
   {
-    "id": "869dd1d4-0e9d-45c5-85ad-11953000ac63",
-    "name": "Akshay Sanjay Satam",
-    "email": "akshaysatam79@gmail.com",
-    "phone": "8767083109",
-    "company": "turbhe",
-    "source": "Referral",
-    "status": "Converted",
-    "createdAt": "2026-12-07T17:09:28.587Z"
-  },
-  {
     "id": "demo-lead-1",
     "name": "Aarav Shah",
     "email": "aarav@example.com",
     "phone": "9876543210",
     "company": "Bright Labs",
     "source": "Website",
-    "status": "Converted",
+    "status": "New",
     "createdAt": "2026-12-01T09:00:00.000Z"
   },
   {
@@ -26,7 +16,18 @@
     "phone": "9820012345",
     "company": "Northstar Studio",
     "source": "Referral",
-    "status": "Converted",
+    "status": "Contacted",
     "createdAt": "2026-12-02T10:30:00.000Z"
+  },
+  {
+    "id": "demo-lead-3",
+    "name": "Rohan Mehta",
+    "email": "rohan@example.com",
+    "phone": "9812345678",
+    "company": "Pixel Works",
+    "source": "Social Media",
+    "status": "Qualified",
+    "createdAt": "2026-12-03T11:00:00.000Z"
   }
+
 ]
